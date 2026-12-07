@@ -91,7 +91,17 @@ class UpstashStore implements Store {
     await this.r.set(key, JSON.stringify(value));
   }
   async hgetall(key: string) {
-    return (await this.r.hgetall<Record<string, string>>(key)) ?? {};
+    // With automaticDeserialization off, Upstash returns the raw flat array [field, value, field, value, ...]
+    // instead of an object. Handle both shapes so reads always work.
+    const raw = (await this.r.hgetall(key)) as unknown;
+    if (!raw) return {};
+    const out: Record<string, string> = {};
+    if (Array.isArray(raw)) {
+      for (let i = 0; i + 1 < raw.length; i += 2) out[String(raw[i])] = String(raw[i + 1]);
+    } else {
+      for (const [f, v] of Object.entries(raw as Record<string, unknown>)) out[f] = String(v);
+    }
+    return out;
   }
   async hsetMany(key: string, values: Record<string, string>) {
     if (Object.keys(values).length) await this.r.hset(key, values);

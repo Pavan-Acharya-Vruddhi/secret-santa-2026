@@ -242,7 +242,7 @@ export default function EmployeeFlow() {
                   className="field"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Ex: jatin@secretsanta.com"
+                  placeholder="Ex: rahul@secretsanta.com"
                 />
                 {foundName && (
                   <p className="hand mt-2" style={{ color: "#2f6b3a" }} role="status">

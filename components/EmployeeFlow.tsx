@@ -232,7 +232,7 @@ export default function EmployeeFlow() {
               </div>
               <div>
                 <label htmlFor="email" className="hand block">
-                  Your official email:
+                  Enter your Secret Santa Email id:
                 </label>
                 <input
                   id="email"
@@ -242,7 +242,7 @@ export default function EmployeeFlow() {
                   className="field"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="enter your official email id"
+                  placeholder="Ex: jatin@secretsanta.com"
                 />
                 {foundName && (
                   <p className="hand mt-2" style={{ color: "#2f6b3a" }} role="status">
@@ -265,7 +265,7 @@ export default function EmployeeFlow() {
               )}
               <div>
                 <button type="submit" className="seal" disabled={busy}>
-                  {busy ? "Checking…" : "Let Santa decide"}
+                  {busy ? "Checking…" : "Click here"}
                 </button>
                 <p className="mt-4 text-center text-sm text-ink/65">
                   You can draw only once, so make sure it’s your own email.

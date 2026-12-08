@@ -311,17 +311,31 @@ export default function EmployeeFlow() {
             </motion.div>
           )}
 
-          {stage === "locked" && (
+                   {stage === "locked" && (
             <motion.div key="locked" {...swap} className="py-4 text-center">
-             
               <p className="hand">All done</p>
               <p className="mt-4 font-display text-2xl font-semibold">You have already drawn.</p>
-           
-              <p className="mt-2 text-sm text-ink/70">
-                {lockedName ? `${lockedName}, you` : "You"} opened it on {fmt(lockedAt)}. It can’t be shown again. If you lost it, ask HR to unlock your draw and you’ll see the same person.
 
+              <p className="mt-2 text-sm text-ink/70">
+                {lockedName ? `${lockedName}, you` : "You"} opened it on {fmt(lockedAt)}. It can’t be shown again. If you
+                lost it, ask HR to unlock your draw and you’ll see the same person.
               </p>
-               <p className="mt-4 font-display text-2xl font-semibold">Merry Christmas to you! </p>
+
+              <div className="mx-auto mt-6 h-px w-24 bg-ink/20" aria-hidden />
+
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4, duration: 0.6 }}
+                className="mt-5"
+              >
+                <p className="hand" style={{ fontSize: "2rem", color: "#8d1623" }}>
+                  Wishing you a Merry Christmas{lockedName ? `, ${lockedName}` : ""}!
+                </p>
+                <p className="mt-2 text-sm text-ink/70">
+                   May this Christmas bring you joy, laughter and many happy moments.
+                </p>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>

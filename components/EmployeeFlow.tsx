@@ -313,12 +313,15 @@ export default function EmployeeFlow() {
 
           {stage === "locked" && (
             <motion.div key="locked" {...swap} className="py-4 text-center">
+             
               <p className="hand">All done</p>
               <p className="mt-4 font-display text-2xl font-semibold">You have already drawn.</p>
            
               <p className="mt-2 text-sm text-ink/70">
                 {lockedName ? `${lockedName}, you` : "You"} opened it on {fmt(lockedAt)}. It can’t be shown again. If you lost it, ask HR to unlock your draw and you’ll see the same person.
+
               </p>
+               <p className="mt-4 font-display text-2xl font-semibold">Merry Christmas to you! </p>
             </motion.div>
           )}
         </AnimatePresence>

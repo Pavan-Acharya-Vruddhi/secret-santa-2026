@@ -54,7 +54,7 @@ function Shuffler({ pool, target, onDone }: { pool: string[]; target: string; on
 
   return (
     <div className="py-6 text-center" role="status" aria-live="off">
-      <p className="hand">Shaking the sack…</p>
+      <p className="hand">Santa is checking his list… twice!</p>
       <div className="mt-6 flex h-16 items-center justify-center overflow-hidden">
         <motion.span
           key={frame.n}
@@ -232,7 +232,7 @@ export default function EmployeeFlow() {
               </div>
               <div>
                 <label htmlFor="email" className="hand block">
-                  Your personal email:
+                  Your official email:
                 </label>
                 <input
                   id="email"
@@ -242,7 +242,7 @@ export default function EmployeeFlow() {
                   className="field"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="the email you gave HR"
+                  placeholder="enter your official email id"
                 />
                 {foundName && (
                   <p className="hand mt-2" style={{ color: "#2f6b3a" }} role="status">
@@ -315,6 +315,7 @@ export default function EmployeeFlow() {
             <motion.div key="locked" {...swap} className="py-4 text-center">
               <p className="hand">All done</p>
               <p className="mt-4 font-display text-2xl font-semibold">You have already drawn.</p>
+              <p className="mt-4 font-display text-2xl font-semibold">Merry Christmas to you! </p>
               <p className="mt-2 text-sm text-ink/70">
                 {lockedName ? `${lockedName}, you` : "You"} opened it on {fmt(lockedAt)}. It can’t be shown again. If you lost it, ask HR to unlock your draw and you’ll see the same person.
               </p>

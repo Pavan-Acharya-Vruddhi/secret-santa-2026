@@ -265,7 +265,7 @@ export default function EmployeeFlow() {
               )}
               <div>
                 <button type="submit" className="seal" disabled={busy}>
-                  {busy ? "Checking…" : "Draw my name"}
+                  {busy ? "Checking…" : "Let Santa decide"}
                 </button>
                 <p className="mt-4 text-center text-sm text-ink/65">
                   You can draw only once, so make sure it’s your own email.
